@@ -197,7 +197,7 @@ export class LetterManager {
         undefined,
         true,
         // Letters never use prompt caching.
-        { requestKind: 'letter' }
+        { requestKind: 'letter', sessionId: letter.letterId }
       );
       reply = await this.extractReply(result);
       
@@ -322,7 +322,7 @@ export class LetterManager {
     try {
       console.log(`[TOKEN_COUNT] Letter summary prompt tokens: ${TokenCounter.estimateMessageTokens(summaryPrompt[0])}`);
       console.log(`[TOKEN_COUNT] Letter summary letters letters content tokens: ${TokenCounter.estimateMessageTokens(summaryPrompt[1])}`);
-      const summaryResult = await llmManager.sendSummaryRequest(summaryPrompt);
+      const summaryResult = await llmManager.sendSummaryRequest(summaryPrompt, undefined, letter.letterId);
       if (summaryResult && typeof summaryResult === "object" && "content" in summaryResult) {
         const summary = (summaryResult as any).content as string;
         if (summary?.trim()) {

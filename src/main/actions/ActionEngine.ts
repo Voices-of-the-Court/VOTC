@@ -153,7 +153,9 @@ export class ActionEngine {
         messages,
         "votc_actions",
         jsonSchema,
-        signal
+        signal,
+        undefined,
+        conv.id
       );
 
       // Check for cancellation after LLM request
