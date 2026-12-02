@@ -491,7 +491,8 @@ export class ActionEngine {
         'votc_actions_test',
         schemaObject,
         signal,
-        config
+        config,
+        'votc-connection-test'
       ) as Promise<ILLMCompletionResponse>);
 
       const content = (response.content ?? '').trim();
