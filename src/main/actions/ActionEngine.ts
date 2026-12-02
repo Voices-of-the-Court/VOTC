@@ -153,7 +153,9 @@ export class ActionEngine {
         messages,
         "votc_actions",
         jsonSchema,
-        signal
+        signal,
+        undefined,
+        conv.id
       );
 
       // Check for cancellation after LLM request
@@ -489,7 +491,8 @@ export class ActionEngine {
         'votc_actions_test',
         schemaObject,
         signal,
-        config
+        config,
+        'votc-connection-test'
       ) as Promise<ILLMCompletionResponse>);
 
       const content = (response.content ?? '').trim();

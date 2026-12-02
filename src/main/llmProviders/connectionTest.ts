@@ -27,6 +27,8 @@ export async function runTextGenerationTest(
       messages: [{ role: 'user', content: 'Hi.' }],
       max_tokens: 10,
       stream: false,
+      // OpenCode Go requires a session id even for standalone probes.
+      sessionId: 'votc-connection-test',
     };
 
     const response = await (provider.chatCompletion(request, config) as Promise<ILLMCompletionResponse>);

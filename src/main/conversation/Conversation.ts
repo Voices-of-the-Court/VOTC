@@ -247,7 +247,7 @@ export class Conversation {
         
         try {
             console.log('[TOKEN_COUNT] Rolling summary: ', this.estimateTokenCount(summaryPrompt));
-            const result = await llmManager.sendSummaryRequest(summaryPrompt);
+            const result = await llmManager.sendSummaryRequest(summaryPrompt, undefined, this.id);
             
             if (result && typeof result === 'object' && 'content' in result) {
                 // Append to existing summary or create new one
@@ -890,7 +890,7 @@ export class Conversation {
 
         try {
             console.log(`[TOKEN_COUNT] Final summary prompt tokens: ${estimatedTokens}`);
-            const result = await llmManager.sendSummaryRequest(summaryPrompt);
+            const result = await llmManager.sendSummaryRequest(summaryPrompt, undefined, this.id);
 
             if (result && typeof result === 'object' && 'content' in result) {
                 const finalSummary = result.content as string;
@@ -1177,7 +1177,7 @@ export class Conversation {
             const estimatedTokens = this.estimateTokenCount(summaryPrompt);
             console.log(`[TOKEN_COUNT] Character leaving summary for ${character.fullName}: ${estimatedTokens}`);
             
-            const result = await llmManager.sendSummaryRequest(summaryPrompt);
+            const result = await llmManager.sendSummaryRequest(summaryPrompt, undefined, this.id);
 
             if (result && typeof result === 'object' && 'content' in result) {
                 const summary = result.content as string;

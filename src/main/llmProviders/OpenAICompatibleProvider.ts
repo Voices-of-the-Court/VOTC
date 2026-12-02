@@ -102,6 +102,8 @@ export class OpenAICompatibleProvider extends BaseProvider {
       'X-Title': 'Voices of the Court 2.0',
       'User-Agent': 'VOTC/2.0.0', // Custom User-Agent to avoid Cloudflare blocking
       ...(config.apiKey && { 'Authorization': `Bearer ${config.apiKey}` }),
+      // OpenCode Go requires a stable session id per conversation for routing and prompt caching.
+      ...(request.sessionId && { 'x-opencode-session': request.sessionId }),
     };
 
     const openAIClient = new OpenAI({

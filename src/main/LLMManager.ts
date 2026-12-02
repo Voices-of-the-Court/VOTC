@@ -127,7 +127,8 @@ export class LLMManager {
     schemaName: string,
     jsonSchemaObject: object,
     signal?: AbortSignal,
-    configOverride?: LLMProviderConfig
+    configOverride?: LLMProviderConfig,
+    sessionId?: string
   ): Promise<ILLMOutput> {
     const config = configOverride ?? settingsRepository.getActionsProviderConfig();
     if (!config) {
@@ -145,6 +146,7 @@ export class LLMManager {
       stream: false, // structured outputs should be non-streamed
       ...config.defaultParameters,
       signal,
+      sessionId,
       response_format: {
         type: 'json_schema',
         json_schema: {
@@ -169,7 +171,8 @@ export class LLMManager {
    */
   async sendSummaryRequest(
     messages: ILLMCompletionRequest['messages'],
-    signal?: AbortSignal
+    signal?: AbortSignal,
+    sessionId?: string
   ): Promise<ILLMOutput> {
     const config = settingsRepository.getSummaryProviderConfig();
     if (!config) {
@@ -187,6 +190,7 @@ export class LLMManager {
       stream: false, // summaries don't need streaming
       ...config.defaultParameters,
       signal,
+      sessionId,
     };
 
     const providerData = JSON.stringify(config).replace(/"apiKey":\s*"[^"]*"/g, 'HIDDEN');
